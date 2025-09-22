@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Guía de Recetas Saludables</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f9ff;
+            color: #1a202c;
+        }
+        .main-container {
+            background-color: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .btn-blue {
+            background-color: #2563eb;
+            color: white;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-blue:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3);
+        }
+        .btn-green {
+            background-color: #10b981;
+            color: white;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-green:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+        }
+        .card-recipe {
+            border-radius: 1.5rem;
+            background: #f8fafc;
+            box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.06);
+        }
+        ul, ol {
+            padding-left: 1.5rem;
+        }
+        ul li, ol li {
+            margin-bottom: 0.5rem;
+        }
+        .option-button {
+            background-color: #e2e8f0;
+            border: 2px solid #cbd5e1;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .option-button:hover {
+            background-color: #cbd5e1;
+        }
+        .option-button.correct {
+            background-color: #4ade80;
+            border-color: #16a34a;
+            color: #16a34a;
+            font-weight: bold;
+        }
+        .option-button.wrong {
+            background-color: #fca5a5;
+            border-color: #dc2626;
+            color: #dc2626;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="main-container max-w-2xl w-full p-8 md:p-12 text-center flex flex-col items-center">
+        <!-- Título y descripción -->
+        <h1 class="text-4xl font-bold mb-2 text-gray-900">Mi Guía de Recetas Saludables</h1>
+        <p class="text-lg text-gray-600 mb-4">
+            Comienza tu viaje de pérdida de peso con tus propias recetas dominicanas.
+        </p>
+        <p class="text-sm text-gray-400 mb-6 italic">Un proyecto creado para ti.</p>
+
+        <!-- Contenedor de Introducción -->
+        <div id="introContainer" class="w-full">
+            <div class="w-full text-left mb-6 p-6 rounded-2xl bg-gray-50 border border-gray-200">
+                <h2 class="text-xl font-bold mb-3 text-gray-800">⚡ Todos estos platos giran alrededor de:</h2>
+                <ul class="list-none space-y-2 text-gray-700">
+                    <li><strong class="text-gray-900">Fuente de proteína:</strong> huevo + pollo, pescado, res magra, cerdo magro o hígado.</li>
+                    <li><strong class="text-gray-900">Carbohidrato saludable y dominicano:</strong> yuca, batata, auyama, ñame, guineítos, arroz integral.</li>
+                    <li><strong class="text-gray-900">Vegetales/ensaladas:</strong> siempre presentes (pepino, repollo, lechuga, tomate, brócoli, berenjena, tayota).</li>
+                    <li><strong class="text-gray-900">Preparación ligera:</strong> hervido, guisado con poco aceite, al horno o a la plancha.</li>
+                </ul>
+            </div>
+            <div class="w-full text-center mb-8 p-4 rounded-xl bg-blue-100 text-blue-800 font-semibold italic">
+                "El ayuno intermitente no es una dieta, es un ritmo de vida. Confía en el proceso y verás el poder de tu cuerpo."
+            </div>
+            <button id="startBtn" class="btn-green mt-8 px-8 py-4 rounded-full font-semibold text-lg">
+                Empezar ✨
+            </button>
+        </div>
+
+        <!-- Elementos del juego (inicialmente ocultos) -->
+        <div id="gameContent" class="w-full" style="display: none;">
+            <div class="mb-8 p-3 rounded-full bg-yellow-100 text-yellow-800 font-bold text-lg">
+                Receta del Día 🎯
+            </div>
+
+            <!-- Contenedor del Quiz -->
+            <div id="quizContainer" class="w-full">
+                <div class="card-recipe p-6 md:p-8">
+                    <h2 id="quizQuestion" class="text-2xl font-bold mb-6 text-gray-800"></h2>
+                    <div class="flex flex-col space-y-4">
+                        <button id="optionA" class="option-button w-full px-6 py-3 rounded-full font-semibold text-gray-700"></button>
+                        <button id="optionB" class="option-button w-full px-6 py-3 rounded-full font-semibold text-gray-700"></button>
+                        <button id="optionC" class="option-button w-full px-6 py-3 rounded-full font-semibold text-gray-700"></button>
+                    </div>
+                    <div id="feedback" class="mt-8">
+                        <p id="feedbackText" class="text-lg font-semibold mb-4"></p>
+                        <p id="motivationText" class="text-gray-600 mb-6 italic"></p>
+                        <button id="showRecipeBtn" class="btn-blue px-8 py-4 rounded-full font-semibold text-lg" style="display: none;">
+                            Ver Receta ✨
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenedor de Recetas -->
+            <div id="recipeContainer" class="w-full" style="display: none;">
+                <!-- La receta se inyectará aquí con JavaScript -->
+            </div>
+            
+            <!-- Botón para iniciar el siguiente quiz -->
+            <button id="nextRecipeBtn" class="btn-blue mt-8 px-8 py-4 rounded-full font-semibold text-lg" style="display: none;">
+                Nueva Receta ✨
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Array de objetos de recetas con sus respectivos quizzes
+        const recipesWithQuizzes = [
+            {
+                title: "Guineítos con Huevos Hervidos 🍌🍳",
+                description: "Un almuerzo simple y balanceado que combina carbohidratos saludables de los guineítos con la proteína del huevo, acompañado de una ensalada refrescante.",
+                ingredients: ["Guineítos hervidos", "2 huevos hervidos", "Ensalada de pepino"],
+                instructions: ["Hierve los guineítos y los huevos hasta que estén cocidos a tu gusto.", "Corta el pepino y prepara la ensalada.", "Sirve todo junto en un plato."],
+                image: "https://placehold.co/400x250/dbeafe/1e40af?text=Guineitos+con+Huevos",
+                quiz: {
+                    question: "¿Qué tipo de carbohidrato encontramos en los guineítos verdes?",
+                    options: ["Carbohidratos simples (azúcar)", "Carbohidratos complejos (almidón)", "Fibra insoluble"],
+                    correctIndex: 1,
+                    motivation: ["¡La disciplina de hoy es el éxito de mañana!", "Cada paso cuenta, y hoy diste uno muy importante."]
+                }
+            },
+            {
+                title: "Pollo Guisado y Auyama 🍗🎃",
+                description: "Una comida reconfortante y nutritiva. El pollo magro y la auyama son excelentes para una dieta equilibrada.",
+                ingredients: ["Pollo guisado magro", "Auyama hervida", "Huevo hervido", "Repollo rallado"],
+                instructions: ["Prepara el pollo guisado sin piel ni grasa visible.", "Hierve la auyama y el huevo.", "Sirve el pollo y la auyama con el huevo y el repollo rallado."],
+                image: "https://placehold.co/400x250/fecaca/991b1b?text=Pollo+Guisado+y+Auyama",
+                quiz: {
+                    question: "¿Qué papel fundamental juega la proteína magra como el pollo en una dieta de pérdida de peso?",
+                    options: ["Aportar energía rápida", "Ayudar a la construcción muscular y la saciedad", "Aumentar la grasa corporal"],
+                    correctIndex: 1,
+                    motivation: ["No te rindas, el camino al éxito se construye día a día.", "Tu cuerpo te lo agradecerá. Sigue así de fuerte y decidido."]
+                }
+            },
+            {
+                title: "Tayota con Cerdo Magro 🥒🐷",
+                description: "Una deliciosa combinación de vegetales salteados con una fuente de proteína magra.",
+                ingredients: ["Tayota salteada", "Huevo revuelto", "Cerdo magro guisado", "Aguacate"],
+                instructions: ["Saltea la tayota en una sartén con poco aceite.", "Prepara un huevo revuelto.", "Sirve la tayota y el huevo con cerdo magro guisado y unas rodajas de aguacate."],
+                image: "https://placehold.co/400x250/e0e7ff/3730a3?text=Tayota+con+Cerdo",
+                quiz: {
+                    question: "¿Cuál es una de las mayores ventajas de la tayota en una dieta con déficit calórico?",
+                    options: ["Es alta en calorías", "Es muy baja en calorías y rica en agua", "Contiene mucha grasa"],
+                    correctIndex: 1,
+                    motivation: ["Los grandes cambios comienzan con pequeñas decisiones. ¡Tú puedes!", "La paciencia y la constancia son tus mejores aliadas."]
+                }
+            },
+            {
+                title: "Ñame y Res Guisada 🥔🥩",
+                description: "Un plato tradicional dominicano hecho más ligero. El ñame es un carbohidrato complejo excelente para la energía.",
+                ingredients: ["Ñame hervido", "Res guisada", "Ensalada verde", "Huevo en rodajas"],
+                instructions: ["Hierve el ñame hasta que esté suave.", "Prepara la res guisada de manera magra.", "Sirve el ñame con la res, la ensalada verde y el huevo duro en rodajas."],
+                image: "https://placehold.co/400x250/d1fae5/065f46?text=Ñame+y+Res",
+                quiz: {
+                    question: "Además de carbohidratos, ¿qué otro nutriente importante se encuentra en el ñame?",
+                    options: ["Vitamina B6", "Vitamina C", "Vitamina A"],
+                    correctIndex: 0,
+                    motivation: ["Invierte en tu salud, es la mejor inversión que puedes hacer.", "Cada elección saludable te acerca más a tu meta. ¡Bien hecho!"]
+                }
+            },
+            {
+                title: "Berenjena y Atún 🍆🐟",
+                description: "Una comida fácil y rápida, ideal para una dieta con déficit calórico. La berenjena es muy baja en calorías.",
+                ingredients: ["Berenjena guisada", "Atún en agua", "Huevo pochado", "Brócoli"],
+                instructions: ["Prepara la berenjena guisada.", "Sirve con atún en agua, un huevo pochado y brócoli."],
+                image: "https://placehold.co/400x250/fff7ed/ea580c?text=Berenjena+y+Atún",
+                quiz: {
+                    question: "¿Qué tipo de grasa saludable es famosa por encontrarse en el atún y es beneficiosa para el corazón?",
+                    options: ["Grasas saturadas", "Ácidos grasos Omega-3", "Grasas trans"],
+                    correctIndex: 1,
+                    motivation: ["El progreso es progreso, no importa cuán lento sea.", "No hay mejor motivación que ver los resultados de tu propio trabajo."]
+                }
+            },
+            {
+                title: "Arroz Integral con Sardinas 🍚🐟",
+                description: "Una opción nutritiva y económica. El arroz integral te aporta fibra y las sardinas, omega-3.",
+                ingredients: ["Arroz integral (½ taza)", "Sardinas guisadas", "Huevo hervido", "Lechuga"],
+                instructions: ["Cocina media taza de arroz integral.", "Prepara las sardinas guisadas. Sirve con el huevo hervido y la lechuga."],
+                image: "https://placehold.co/400x250/fecdd3/be123c?text=Arroz+con+Sardinas",
+                quiz: {
+                    question: "¿Por qué se prefiere el arroz integral sobre el blanco en una dieta de pérdida de peso?",
+                    options: ["Es más sabroso", "Tiene más fibra y te mantiene lleno por más tiempo", "Es más fácil de cocinar"],
+                    correctIndex: 1,
+                    motivation: ["Tu esfuerzo de hoy es la fuerza de mañana.", "La clave está en ser constante, no perfecto. ¡Adelante!"]
+                }
+            },
+            {
+                title: "Batata y Pollo a la Plancha 🍠🍗",
+                description: "Un clásico de las dietas. La batata te brinda energía sostenida y el pollo es una fuente magra de proteína.",
+                ingredients: ["Batata hervida", "Pollo a la plancha", "Ensalada de tomate", "Huevo duro"],
+                instructions: ["Hierve la batata y cocina el pollo a la plancha.", "Prepara una ensalada de tomate. Sirve todo junto con un huevo duro."],
+                image: "https://placehold.co/400x250/dcfce7/14532d?text=Batata+y+Pollo",
+                quiz: {
+                    question: "¿Qué vitamina, esencial para la visión y el sistema inmune, es abundante en la batata?",
+                    options: ["Vitamina D", "Vitamina C", "Vitamina A"],
+                    correctIndex: 2,
+                    motivation: ["Cada bocado consciente te acerca a tu meta. ¡Sigue así!", "Recuerda que cada comida es una oportunidad para nutrirte."]
+                }
+            },
+            {
+                title: "Yuca con Arenque Guisado 🥔🐟",
+                description: "Una comida contundente que te mantendrá satisfecho. El arenque es rico en proteínas y minerales.",
+                ingredients: ["Yuca hervida", "Huevo revuelto con cebolla", "Arenque guisado", "Pepino"],
+                instructions: ["Hierve la yuca hasta que esté suave.", "Prepara el arenque guisado.", "Sirve la yuca con el huevo revuelto, el arenque y unas rodajas de pepino."],
+                image: "https://placehold.co/400x250/e0f2fe/0369a1?text=Yuca+con+Arenque",
+                quiz: {
+                    question: "¿Cuál de estos minerales es abundante en la yuca y ayuda a la función nerviosa?",
+                    options: ["Sodio", "Potasio", "Calcio"],
+                    correctIndex: 1,
+                    motivation: ["No se trata de la velocidad, sino de la dirección. Vas en la dirección correcta.", "¡Un día a la vez, una comida a la vez!"]
+                }
+            },
+            {
+                title: "Tayota y Filete de Res 🥒🥩",
+                description: "Una opción elegante y nutritiva. El filete a la plancha es una fuente excelente de proteína magra.",
+                ingredients: ["Tayota guisada", "Filete de res a la plancha", "Huevo duro", "Ensalada verde"],
+                instructions: ["Prepara la tayota guisada.", "Cocina un filete de res a la plancha.", "Sirve el filete con la tayota, un huevo duro y una ensalada verde."],
+                image: "https://placehold.co/400x250/f0f9ff/1d4ed8?text=Tayota+y+Filete+de+Res",
+                quiz: {
+                    question: "Para una dieta saludable, ¿cuál es la mejor forma de cocinar la carne de res?",
+                    options: ["Frita con abundante aceite", "A la plancha o al horno", "Empanizada"],
+                    correctIndex: 1,
+                    motivation: ["Pequeños cambios hacen grandes diferencias. ¡Sigue así!", "La mejor inversión que puedes hacer es en ti mismo."]
+                }
+            },
+            {
+                title: "Espaguetis Integrales con Pollo 🍝🍗",
+                description: "Una versión más saludable de la pasta. Elige espaguetis integrales para mayor contenido de fibra.",
+                ingredients: ["Espaguetis integrales (½ taza)", "Pechuga a la plancha", "Huevo hervido", "Ensalada"],
+                instructions: ["Cocina los espaguetis integrales.", "Sirve con la pechuga a la plancha, el huevo hervido y una ensalada."],
+                image: "https://placehold.co/400x250/dbeafe/1e40af?text=Espaguetis+con+Pollo",
+                quiz: {
+                    question: "¿Por qué los alimentos integrales son preferibles para una dieta de pérdida de peso?",
+                    options: ["Son más ricos", "Contienen más fibra, lo que ayuda a la digestión y la saciedad", "Son más baratos"],
+                    correctIndex: 1,
+                    motivation: ["Recuerda tus metas. Hoy te acercas un poco más a ellas.", "Cada comida es una oportunidad para hacer una buena elección."]
+                }
+            },
+            {
+                title: "Guineítos Maduros y Pescado al Horno 🍌🐟",
+                description: "Una combinación deliciosa de sabores dulces y salados. El pescado al horno es una opción muy ligera.",
+                ingredients: ["Guineítos maduros (hervidos)", "Pescado al horno", "Huevo pochado", "Brócoli"],
+                instructions: ["Hierve los guineítos maduros.", "Cocina el pescado al horno.", "Sirve con un huevo pochado y brócoli al vapor."],
+                image: "https://placehold.co/400x250/fecaca/991b1b?text=Pescado+y+Guineitos",
+                quiz: {
+                    question: "¿Qué pasa con el índice glucémico de los guineítos a medida que maduran?",
+                    options: ["Disminuye", "Aumenta", "Se mantiene igual"],
+                    correctIndex: 1,
+                    motivation: ["El ayuno intermitente es un viaje, no una carrera.", "El éxito no es el destino, es el viaje."]
+                }
+            },
+            {
+                title: "Auyama y Hígado Guisado 🎃🥩",
+                description: "Un plato rico en hierro y vitaminas. El hígado es una fuente de proteína muy densa en nutrientes.",
+                ingredients: ["Auyama hervida", "Hígado guisado (light)", "Huevo hervido", "Repollo con zanahoria"],
+                instructions: ["Hierve la auyama y cocina un huevo.", "Prepara el hígado guisado de manera ligera.", "Sirve con la auyama, el huevo y una ensalada de repollo y zanahoria."],
+                image: "https://placehold.co/400x250/e0e7ff/3730a3?text=Auyama+con+Hígado",
+                quiz: {
+                    question: "¿Cuál de estos nutrientes, esencial para la energía y la formación de glóbulos rojos, es muy abundante en el hígado?",
+                    options: ["Vitamina C", "Hierro", "Calcio"],
+                    correctIndex: 1,
+                    motivation: ["Alimenta tu cuerpo con lo que necesita, no con lo que desea.", "¡Estás construyendo un futuro más saludable, un plato a la vez!"]
+                }
+            },
+            {
+                title: "Ñame y Pollo Guisado 🥔🍗",
+                description: "Un plato reconfortante y lleno de energía. El pollo guisado es un clásico de la cocina dominicana.",
+                ingredients: ["Ñame hervido", "Pollo guisado sin piel", "Huevo duro", "Ensalada fresca"],
+                instructions: ["Hierve el ñame hasta que esté suave.", "Prepara un pollo guisado sin piel.", "Sirve con un huevo duro y una ensalada fresca."],
+                image: "https://placehold.co/400x250/d1fae5/065f46?text=Ñame+y+Pollo",
+                quiz: {
+                    question: "¿Qué importancia tiene incluir ensaladas y vegetales en cada comida?",
+                    options: ["No tienen importancia", "Aportan vitaminas, minerales y fibra, ayudando a la saciedad", "Solo son para decorar"],
+                    correctIndex: 1,
+                    motivation: ["La consistencia es más importante que la perfección.", "¡Confía en el proceso y en tu fuerza de voluntad!"]
+                }
+            },
+            {
+                title: "Arroz Integral con Atún 🍚🐟",
+                description: "Una comida rápida y fácil que te brinda proteína, fibra y grasas saludables. El atún es muy versátil.",
+                ingredients: ["Arroz integral (½ taza)", "Atún guisado con vegetales", "Huevo hervido"],
+                instructions: ["Cocina el arroz integral.", "Prepara atún guisado con tus vegetales favoritos.", "Sirve con el huevo hervido."],
+                image: "https://placehold.co/400x250/fff7ed/ea580c?text=Arroz+y+Atún",
+                quiz: {
+                    question: "¿Qué beneficio principal ofrece el Omega-3 en el atún para el cuerpo?",
+                    options: ["Mejora la piel", "Reduce la inflamación y beneficia la salud cerebral", "Aumenta la masa muscular"],
+                    correctIndex: 1,
+                    motivation: ["Sigue fuerte, estás a mitad de camino.", "El cambio empieza en tu plato. ¡Hoy hiciste una gran elección!"]
+                }
+            },
+            {
+                title: "Tayota con Huevo Revuelto y Pollo 🥒🍳",
+                description: "Un almuerzo completo y bajo en calorías, con una buena porción de proteína para mantenerte saciado.",
+                ingredients: ["Tayota con huevo revuelto", "Filete de pollo a la plancha", "Ensalada de lechuga"],
+                instructions: ["Prepara un revuelto de huevo con tayota.", "Cocina un filete de pollo a la plancha.", "Sirve con una ensalada de lechuga."],
+                image: "https://placehold.co/400x250/fecdd3/be123c?text=Tayota+con+Huevo+y+Pollo",
+                quiz: {
+                    question: "¿Cuál es una de las principales razones por las que los huevos son un alimento básico en una dieta de pérdida de peso?",
+                    options: ["Son ricos en grasa", "Aportan proteína de alta calidad y son muy versátiles", "Tienen muchas calorías"],
+                    correctIndex: 1,
+                    motivation: ["Eres más fuerte de lo que crees. ¡Demuéstralo!", "Cada decisión te acerca a tu mejor versión."]
+                }
+            },
+            {
+                title: "Batata Asada y Res Guisada 🍠🥩",
+                description: "Un plato clásico con un toque diferente. Asar la batata resalta su sabor dulce natural.",
+                ingredients: ["Batata asada", "Res guisada (magra)", "Huevo duro", "Pepino con limón"],
+                instructions: ["Asa la batata en el horno hasta que esté suave.", "Prepara la res guisada.", "Sirve con un huevo duro y pepino con limón."],
+                image: "https://placehold.co/400x250/dcfce7/14532d?text=Batata+y+Res",
+                quiz: {
+                    question: "¿Qué hace que la batata sea una mejor opción que la papa frita para una dieta de pérdida de peso?",
+                    options: ["Contiene más grasa", "Es un carbohidrato complejo con más fibra y menos calorías", "Tiene menos sabor"],
+                    correctIndex: 1,
+                    motivation: ["Recuerda tus metas. Hoy te acercas un poco más a ellas.", "La mejor motivación es ver los resultados de tu propio trabajo."]
+                }
+            },
+            {
+                title: "Guineítos Verdes con Arenque 🍌🐟",
+                description: "Una combinación tradicional y deliciosa. Los guineítos son un carbohidrato complejo excelente para una dieta balanceada.",
+                ingredients: ["Guineítos verdes hervidos", "Arenque guisado", "Huevo hervido", "Ensalada"],
+                instructions: ["Hierve los guineítos verdes y el huevo.", "Prepara el arenque guisado.", "Sirve con el huevo y una ensalada."],
+                image: "https://placehold.co/400x250/e0f2fe/0369a1?text=Guineitos+con+Arenque",
+                quiz: {
+                    question: "¿Por qué los guineítos verdes son ideales para una dieta de control de peso?",
+                    options: ["Son una fuente de azúcar simple", "Su almidón resistente favorece la salud intestinal y la saciedad", "Contienen mucha grasa"],
+                    correctIndex: 1,
+                    motivation: ["¡La constancia es la llave del éxito! Sigue así.", "¡Estás haciéndolo increíble! No te detengas."]
+                }
+            },
+            {
+                title: "Yautía y Pollo al Horno 🥔🍗",
+                description: "Una comida muy completa y nutritiva. El pollo al horno es una opción muy baja en grasa.",
+                ingredients: ["Yautía hervida", "Pollo al horno", "Ensalada de repollo", "Huevo duro"],
+                instructions: ["Hierve la yautía.", "Cocina el pollo en el horno.", "Sirve con ensalada de repollo y un huevo duro."],
+                image: "https://placehold.co/400x250/f0f9ff/1d4ed8?text=Yautía+y+Pollo",
+                quiz: {
+                    question: "¿Qué tipo de alimentos son la yautía y el ñame?",
+                    options: ["Vegetales sin almidón", "Vegetales de hoja verde", "Vegetales con almidón (víveres)"],
+                    correctIndex: 2,
+                    motivation: ["Cada bocado consciente te acerca a tu meta. ¡Sigue así!", "Recuerda que cada comida es una oportunidad para nutrirte."]
+                }
+            },
+            {
+                title: "Berenjena y Sardinas 🍆🐟",
+                description: "Un almuerzo lleno de sabor y beneficios. Las sardinas son una excelente fuente de omega-3.",
+                ingredients: ["Berenjena guisada", "Sardinas", "Huevo frito (en sartén antiadherente con poco aceite)"],
+                instructions: ["Prepara la berenjena guisada.", "Sirve con sardinas en conserva y un huevo frito en una sartén antiadherente."],
+                image: "https://placehold.co/400x250/dbeafe/1e40af?text=Berenjena+y+Sardinas",
+                quiz: {
+                    question: "¿Por qué se considera a las sardinas un 'superalimento' para la salud?",
+                    options: ["Tienen un alto contenido de sodio", "Son una fuente de calcio, vitamina D y Omega-3", "Son bajas en proteínas"],
+                    correctIndex: 1,
+                    motivation: ["No te rindas, los resultados están a la vuelta de la esquina.", "¡Tú puedes! Un paso a la vez, una meta a la vez."]
+                }
+            },
+            {
+                title: "Yuca y Res a la Plancha 🥔🥩",
+                description: "Una opción de comida fuerte pero saludable. La res a la plancha es una fuente de proteína magra.",
+                ingredients: ["Yuca hervida", "Res a la plancha", "Ensalada de aguacate", "Huevo duro"],
+                instructions: ["Hierve la yuca.", "Cocina la res a la plancha.", "Sirve con una ensalada de aguacate y un huevo duro."],
+                image: "https://placehold.co/400x250/fff7ed/ea580c?text=Yuca+y+Res",
+                quiz: {
+                    question: "¿Cuál es el beneficio de acompañar una comida como esta con una ensalada fresca?",
+                    options: ["No tiene beneficios", "Añade calorías vacías", "Aporta vitaminas, fibra y volumen sin muchas calorías"],
+                    correctIndex: 2,
+                    motivation: ["La hidratación es clave. ¡No olvides tomar agua!", "Tu cuerpo es tu templo, cuídalo."]
+                }
+            },
+            {
+                title: "Arroz Integral con Pollo a la Plancha 🍚🍗",
+                description: "Un clásico de las dietas. El arroz integral te aporta fibra y el pollo, proteína.",
+                ingredients: ["Arroz integral", "Pollo a la plancha", "Ensalada de tomate", "Huevo hervido"],
+                instructions: ["Cocina el arroz integral.", "Prepara el pollo a la plancha.", "Sirve con una ensalada de tomate y un huevo hervido."],
+                image: "https://placehold.co/400x250/fecdd3/be123c?text=Arroz+y+Pollo",
+                quiz: {
+                    question: "¿Por qué la proteína es tan importante en una dieta de pérdida de peso?",
+                    options: ["Te hace sentir más lleno", "Mantiene la masa muscular y aumenta la saciedad", "Aumenta el apetito"],
+                    correctIndex: 1,
+                    motivation: ["Estás a punto de terminar la tercera semana. ¡Increíble!", "Sigue el buen trabajo, el final está cerca."]
+                }
+            },
+            {
+                title: "Guineítos Maduros y Atún 🍌🐟",
+                description: "Un almuerzo rápido, lleno de proteína y grasas saludables. El atún a la plancha es una opción ligera.",
+                ingredients: ["Guineítos maduros", "Atún a la plancha", "Huevo duro", "Ensalada verde"],
+                instructions: ["Hierve los guineítos maduros.", "Sella el atún en una sartén con poco aceite.", "Sirve con un huevo duro y una ensalada verde."],
+                image: "https://placehold.co/400x250/dcfce7/14532d?text=Guineitos+y+Atún",
+                quiz: {
+                    question: "¿Cuál es la principal diferencia nutricional entre el guineíto maduro y el verde?",
+                    options: ["El maduro tiene más fibra", "El maduro tiene más azúcar natural y menos almidón resistente", "El verde tiene más proteína"],
+                    correctIndex: 1,
+                    motivation: ["Recuerda, no es una dieta, es un estilo de vida.", "Tu disciplina de hoy te traerá la recompensa del mañana."]
+                }
+            },
+            {
+                title: "Auyama con Cerdo Magro 🎃🐷",
+                description: "Un plato sabroso y satisfactorio. El cerdo magro es una excelente fuente de proteína.",
+                ingredients: ["Auyama hervida", "Cerdo magro guisado", "Huevo hervido", "Repollo"],
+                instructions: ["Hierve la auyama y el huevo.", "Prepara el cerdo magro guisado.", "Sirve con la auyama, el huevo y repollo rallado."],
+                image: "https://placehold.co/400x250/e0f2fe/0369a1?text=Auyama+y+Cerdo",
+                quiz: {
+                    question: "¿Qué nutriente clave, esencial para la visión y la piel, se encuentra en la auyama?",
+                    options: ["Vitamina A", "Vitamina B12", "Vitamina E"],
+                    correctIndex: 0,
+                    motivation: ["No hay atajos para una buena salud. Sigue trabajando duro.", "Estás en el camino correcto. ¡No pares!"]
+                }
+            },
+            {
+                title: "Tayota y Pollo al Horno 🥒🍗",
+                description: "Un almuerzo ligero y lleno de vitaminas. El pollo al horno es muy versátil.",
+                ingredients: ["Tayota guisada", "Pollo al horno", "Huevo duro", "Pepino con limón"],
+                instructions: ["Prepara la tayota guisada.", "Cocina el pollo en el horno. Sirve con un huevo duro y pepino con limón."],
+                image: "https://placehold.co/400x250/f0f9ff/1d4ed8?text=Tayota+y+Pollo",
+                quiz: {
+                    question: "¿Por qué el pepino es un excelente aliado en una dieta de pérdida de peso?",
+                    options: ["Es rico en grasa", "Es bajo en calorías y tiene un alto contenido de agua", "Contiene mucho azúcar"],
+                    correctIndex: 1,
+                    motivation: ["La disciplina es el puente entre tus metas y tus logros.", "Hoy es un nuevo día para ser tu mejor versión."]
+                }
+            },
+            {
+                title: "Ñame y Pescado a la Plancha 🥔🐟",
+                description: "Una comida clásica y deliciosa. El pescado es una fuente de proteína magra excelente.",
+                ingredients: ["Ñame hervido", "Pescado a la plancha", "Huevo duro", "Ensalada fresca"],
+                instructions: ["Hierve el ñame.", "Cocina el pescado a la plancha.", "Sirve con un huevo duro y una ensalada fresca."],
+                image: "https://placehold.co/400x250/dbeafe/1e40af?text=Ñame+y+Pescado",
+                quiz: {
+                    question: "¿Cuál es el beneficio de consumir pescado como parte de una dieta de pérdida de peso?",
+                    options: ["Aumenta el colesterol", "Aporta proteínas magras y ácidos grasos Omega-3", "Aporta muchos carbohidratos"],
+                    correctIndex: 1,
+                    motivation: ["¡Estás muy cerca de la meta! Sigue adelante.", "Recuerda por qué empezaste. ¡No te detengas ahora!"]
+                }
+            },
+            {
+                title: "Batata y Hígado Encebollado 🍠🥩",
+                description: "Un plato reconfortante y lleno de nutrientes. El hígado encebollado es una opción sabrosa y nutritiva.",
+                ingredients: ["Batata hervida", "Hígado encebollado (light)", "Huevo duro", "Ensalada"],
+                instructions: ["Hierve la batata y el huevo.", "Prepara el hígado encebollado de forma ligera. Sirve con la batata, el huevo y una ensalada."],
+                image: "https://placehold.co/400x250/fecaca/991b1b?text=Batata+con+Hígado",
+                quiz: {
+                    question: "¿Qué mineral, vital para el transporte de oxígeno en la sangre, se encuentra en grandes cantidades en el hígado?",
+                    options: ["Sodio", "Hierro", "Magnesio"],
+                    correctIndex: 1,
+                    motivation: ["Tu compromiso de hoy define tu mañana.", "¡Un día a la vez, una victoria a la vez!"]
+                }
+            },
+            {
+                title: "Yautía y Pollo Guisado 🥔🍗",
+                description: "Una opción de comida completa y muy tradicional. La yautía es un carbohidrato complejo ideal.",
+                ingredients: ["Yautía hervida", "Pollo guisado con vegetales", "Huevo duro"],
+                instructions: ["Hierve la yautía y el huevo.", "Prepara el pollo guisado con vegetales.", "Sirve todo junto en un plato."],
+                image: "https://placehold.co/400x250/e0e7ff/3730a3?text=Yautía+y+Pollo",
+                quiz: {
+                    question: "¿Qué tipo de alimento es la yautía?",
+                    options: ["Fruta", "Hortaliza de hoja verde", "Vívere o tubérculo"],
+                    correctIndex: 2,
+                    motivation: ["El éxito es la suma de pequeños esfuerzos repetidos.", "¡Sigue empujando! Estás a punto de lograrlo."]
+                }
+            },
+            {
+                title: "Arroz Integral con Sardinas 🍚🐟",
+                description: "Una comida nutritiva y económica. El arroz integral te aporta fibra y las sardinas, omega-3.",
+                ingredients: ["Arroz integral", "Sardinas en agua guisadas", "Huevo hervido", "Lechuga"],
+                instructions: ["Cocina el arroz integral.", "Prepara las sardinas en agua guisadas.", "Sirve con el huevo hervido y la lechuga."],
+                image: "https://placehold.co/400x250/d1fae5/065f46?text=Arroz+con+Sardinas",
+                quiz: {
+                    question: "¿Por qué se recomienda consumir pescado en conserva en agua
